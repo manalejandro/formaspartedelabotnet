@@ -1,70 +1,108 @@
-# Getting Started with Create React App
+# 🤖 Are You Part of the Botnet?
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A client-side **proof-of-concept** network load testing tool that runs entirely in the browser. Configure a target URL, HTTP method, and optional random body — then unleash your browser as a node in a simulated botnet.
 
-## Available Scripts
+> **⚠️ Disclaimer:** This project is for **educational and authorized testing purposes only**. Using this tool against systems you do not own or have explicit permission to test is illegal. The author assumes no liability for misuse.
 
-In the project directory, you can run:
+## Live Demo
 
-### `npm start`
+🌐 [formaspartedelabotnet.manalejandro.com](https://formaspartedelabotnet.manalejandro.com)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Features
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- **Zero-infrastructure** — runs 100% in the browser, no server required
+- **Configurable HTTP methods** — GET, POST, PUT, DELETE, PATCH, HEAD
+- **Random body generation** — specify a body size in bytes for non-GET requests
+- **Real-time stats** — live requests/second counter with color-coded speed indicator
+- **URL parameter support** — pass `?target=<url>` to auto-populate and auto-start
+- **Dark UI** — cyberpunk-styled interface with animated stats
 
-### `npm test`
+## Tech Stack
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- [React 19](https://react.dev/)
+- [Create React App](https://create-react-app.dev/)
+- [Cloudflare Pages](https://pages.cloudflare.com/) (hosting)
 
-### `npm run build`
+## Getting Started
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Prerequisites
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- Node.js ≥ 18
+- npm ≥ 9
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Install & Run
 
-### `npm run eject`
+```bash
+git clone https://github.com/manalejandro/formaspartedelabotnet.git
+cd formaspartedelabotnet
+npm install
+npm start
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Build
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```bash
+npm run build
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Outputs a production-ready bundle to `./build`.
 
-## Learn More
+## Deployment
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+This project is deployed to **Cloudflare Pages** using [Wrangler](https://developers.cloudflare.com/workers/wrangler/).
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### One-command deploy
 
-### Code Splitting
+```bash
+npm run deploy
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+This runs `npm run build` and then deploys `./build` to the `formaspartedelabotnet` Cloudflare Pages project.
 
-### Analyzing the Bundle Size
+### First-time setup
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+1. Install Wrangler and authenticate:
 
-### Making a Progressive Web App
+   ```bash
+   npx wrangler login
+   ```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+2. Create the Pages project (once):
 
-### Advanced Configuration
+   ```bash
+   wrangler pages project create formaspartedelabotnet
+   ```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+3. Add the custom domain in the [Cloudflare Dashboard](https://dash.cloudflare.com/) under  
+   **Pages → formaspartedelabotnet → Custom domains → Add domain**  
+   and enter `formaspartedelabotnet.manalejandro.com`.
 
-### Deployment
+4. From then on, deploy with:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+   ```bash
+   npm run deploy
+   ```
 
-### `npm run build` fails to minify
+## URL Parameters
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+| Parameter | Description | Example |
+|-----------|-------------|---------|
+| `target`  | Pre-fills the target URL and auto-starts | `?target=https://example.com` |
+
+## Project Structure
+
+```
+src/
+  App.js          # Main component — request loop, controls, stats
+  App.css         # Dark cyberpunk styling
+public/
+  favicon.svg     # Custom bot icon
+  manifest.json   # PWA manifest
+  index.html      # HTML shell with meta / OG / Twitter tags
+```
+
+## License
+
+[MIT](LICENSE)

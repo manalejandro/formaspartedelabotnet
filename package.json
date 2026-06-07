@@ -1,22 +1,44 @@
 {
   "name": "formaspartedelabotnet",
-  "version": "0.1.0",
-  "private": true,
+  "version": "1.0.0",
+  "description": "Are You Part of the Botnet? — A client-side proof-of-concept network load testing tool built with React.",
+  "author": "Manuel Alejandro <manalejandro@github.com>",
+  "license": "MIT",
+  "homepage": "https://formaspartedelabotnet.manalejandro.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/manalejandro/formaspartedelabotnet.git"
+  },
+  "bugs": {
+    "url": "https://github.com/manalejandro/formaspartedelabotnet/issues"
+  },
+  "keywords": [
+    "botnet",
+    "network",
+    "load-testing",
+    "proof-of-concept",
+    "react",
+    "browser"
+  ],
   "dependencies": {
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
-    "@testing-library/user-event": "^13.5.0",
+    "@testing-library/user-event": "^14.5.2",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "react-scripts": "5.0.1",
-    "web-vitals": "^2.1.4"
+    "web-vitals": "^4.2.4"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
   },
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "deploy": "npm run build && wrangler pages deploy ./build --project-name formaspartedelabotnet"
   },
   "eslintConfig": {
     "extends": [

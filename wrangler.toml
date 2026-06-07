@@ -1,0 +1,6 @@
+name = "formaspartedelabotnet"
+compatibility_date = "2024-09-23"
+pages_build_output_dir = "./build"
+
+[vars]
+ENVIRONMENT = "production"
